@@ -1,0 +1,103 @@
+body.bg {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: url('bg.jpg.png') no-repeat center center fixed;
+    background-size: 120% 120%;
+    color: white;
+}
+
+/* NAVBAR */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 80px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    box-sizing: border-box;
+}
+
+.nav-logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #6ddcff;
+    text-shadow: 0 0 10px #00bfff;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links li {
+    display: inline;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #6ddcff;
+    text-shadow: 0 0 10px #00bfff;
+}
+
+.signup-btn {
+    background: linear-gradient(90deg, #00bfff, #007bff);
+    padding: 6px 15px;
+    border-radius: 6px;
+}
+
+/* CENTER CARD */
+
+.center-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 60px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0,191,255,0.5);
+}
+
+.logo {
+    font-size: 50px;
+    color: #6ddcff;
+    text-shadow: 0 0 15px #00bfff;
+}
+
+.tagline {
+    margin: 15px 0;
+    opacity: 0.8;
+}
+
+.btn-glow {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: linear-gradient(90deg, #00bfff, #007bff);
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(0,191,255,0.7);
+    transition: 0.3s;
+}
+
+.btn-glow:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0,191,255,1);
+}

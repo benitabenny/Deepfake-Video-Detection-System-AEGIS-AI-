@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AEGIS Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg">
+    {% include 'navbar.html' %}
+
+<div class="page-container">
+
+    <h1 class="page-title">AEGIS Dashboard</h1>
+
+
+     <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Videos Analyzed</h3>
+            <p>{{ total_videos }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Deepfakes Detected</h3>
+            <p>{{ deepfake_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Real Videos</h3>
+            <p>{{ real_count }}</p>
+        </div>
+    </div>
+    <a href="{{ url_for('analyze') }}" class="btn-glow">Analyze New Video</a>
+
+</div>
+
+</body>
+</html>

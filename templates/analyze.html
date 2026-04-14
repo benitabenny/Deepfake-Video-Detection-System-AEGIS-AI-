@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analyze - AEGIS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg">
+    {% include 'navbar.html' %}
+<div class="analyze-container">
+
+    <div class="analyze-card">
+        <h2 class="analyze-title">Deepfake Video Analysis</h2>
+        <p class="analyze-subtitle">
+            Upload a video to scan for AI manipulation using AEGIS detection engine.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data" class="upload-form">
+            <input type="file" name="video" required>
+            <button type="submit" class="btn-glow">Analyze Video</button>
+        </form>
+
+        {% if result %}
+<div class="result-box">
+
+    <h3>Analysis Result</h3>
+
+    <p><strong>Status:</strong> 
+        <span id="result-status">{{ result }}</span>
+    </p>
+
+    <p><strong>Confidence:</strong> 
+        <span id="result-confidence">{{ confidence }}</span>%
+    </p>
+
+    <button type="button" class="pdf-btn" onclick="generatePDF()">
+        Download Report
+    </button>
+
+</div>
+{% endif %}
+
+    </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+<script>
+function generatePDF(){
+
+    const { jsPDF } = window.jspdf;
+
+    const doc = new jsPDF();
+
+    const status = document.getElementById("result-status").innerText;
+    const confidence = document.getElementById("result-confidence").innerText;
+
+    const date = new Date().toLocaleString();
+
+    doc.setFontSize(20);
+    doc.text("AEGIS Deepfake Detection Report",20,30);
+
+    doc.setFontSize(14);
+    doc.text("Status: " + status,20,60);
+    doc.text("Confidence: " + confidence + "%",20,80);
+    doc.text("Generated on: " + date,20,100);
+
+    doc.save("AEGIS_Report.pdf");
+}
+</script>
+</body>
